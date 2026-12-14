@@ -723,9 +723,13 @@
       document.getElementById('clippings-modal').classList.add('open');
     }
 
-    function copyClippingsMarkdown() {
-      if (clippings.length === 0) return;
-      const md = `# The Cyber Dispatch — Briefing (${DATA.edition_date})
+   function copyClippingsMarkdown() {
+  if (clippings.length === 0) return;
+  const md = `# The Cyber Dispatch — Briefing (${DATA.edition_date})\n\n` +
+    clippings.map(c => `### ${c.headline}\n- **Source:** [${c.source_name}](${c.source_url}) (${c.severity})\n- **Summary:** ${c.summary}\n- **Context:** ${c.deep_dive}\n`).join('\n');
+  navigator.clipboard.writeText(md);
+  alert('Briefing copied to clipboard in Markdown format.');
+}
 
 ` +
         clippings.map(c => `### ${c.headline}
