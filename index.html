@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cyber Dispatch — Daily Security Broadsheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <!-- DATA_INJECTION_POINT -->
+  <style>
+    :root {
+      --paper-bg: #F9F7F1;
+      --paper-alt: #F1EDE2;
+      --ink: #1A1A1A;
+      --ink-muted: #525049;
+      --rule: #2A2925;
+      --rule-light: #CFC9BA;
+      --accent-red: #9E2A2B;
+      --accent-amber: #B45309;
+      --accent-blue: #1E40AF;
+      --accent-green: #166534;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #E6E2D6;
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.55;
+      padding: 18px 12px 60px;
+    }
+
+    .broadsheet {
+      max-width: 1240px;
+      margin: 0 auto;
+      background-color: var(--paper-bg);
+      border: 1px solid #C8C2B3;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      padding: 28px 36px 48px;
+    }
+
+    /* Masthead */
+    .masthead {
+      text-align: center;
+      border-bottom: 4px double var(--rule);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 6px 0;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .masthead h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+
+    .masthead-tagline {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Ticker & Controls */
+    .control-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--paper-alt);
+      border: 1px solid var(--rule-light);
+      padding: 8px 14px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+    }
+
+    .ticker-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .ticker-label {
+      background: var(--accent-red);
+      color: #fff;
+      padding: 2px 6px;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.paper-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 11px;
+      background: var(--paper-bg);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.paper-btn:hover {
+      background: var(--ink);
+      color: var(--paper-bg);
+    }
+
+    button.paper-btn.primary {
+      background: var(--ink);
+      color: var(--paper-bg);
+    }
+
+    button.paper-btn.primary:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    /* Newspaper Grid */
+    .grid-top {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 28px;
+      border-bottom: 3px double var(--rule);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+
+    .grid-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .col-divider-right {
+      border-right: 1px solid var(--rule-light);
+      padding-right: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-top, .grid-bottom { grid-template-columns: 1fr; }
+      .col-divider-right { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule-light); padding-bottom: 20px; }
+      .broadsheet { padding: 18px 16px 32px; }
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 6px 0;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Articles */
+    .lead-article {
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .lead-article h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+
+    .subhead {
+      font-style: italic;
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+    }
+
+    .story-card {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .story-card:last-child { border-bottom: none; }
+
+    .story-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.18rem;
+      line-height: 1.24;
+      margin-bottom: 5px;
+    }
+
+    .story-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      padding: 1px 6px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+    }
+
+    .badge-CRITICAL { color: var(--accent-red); background: rgba(158, 42, 43, 0.08); }
+    .badge-HIGH { color: var(--accent-amber); background: rgba(180, 83, 9, 0.08); }
+    .badge-MEDIUM { color: var(--accent-blue); background: rgba(30, 64, 175, 0.08); }
+    .badge-INDUSTRY { color: var(--accent-green); background: rgba(22, 101, 52, 0.08); }
+
+    .story-summary {
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+
+    .story-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+
+    .story-link {
+      color: var(--ink);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      padding: 0;
+    }
+
+    .story-link:hover { color: var(--accent-red); }
+
+    /* Expandable Section Drawer */
+    .section-drawer {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background-color: var(--paper-alt);
+      border-left: 3px solid var(--rule);
+    }
+
+    .section-drawer.open { display: block; }
+
+    .drawer-heading {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: var(--ink-muted);
+    }
+
+    .deep-dive-item {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--rule-light);
+      font-size: 0.9rem;
+    }
+
+    .deep-dive-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    /* CVE Table */
+    .cve-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      margin-top: 8px;
+    }
+
+    .cve-table th, .cve-table td {
+      border: 1px solid var(--rule-light);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cve-table th {
+      background: var(--paper-bg);
+      font-weight: 700;
+    }
+
+    .kev-pill {
+      background: var(--accent-red);
+      color: #fff;
+      padding: 1px 5px;
+      font-weight: 700;
+      font-size: 0.65rem;
+    }
+
+    /* Modal & Clippings Drawer */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 17, 0.65);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--paper-bg);
+      border: 2px solid var(--rule);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid var(--rule);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .clip-item {
+      border-bottom: 1px solid var(--rule-light);
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="broadsheet">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span>VOL. CXXVI &bull; DAILY EDITION</span>
+        <span id="edition-date">LOADING EDITION DATE...</span>
+        <span>THREAT INTELLIGENCE &bull; M&amp;A &bull; VULNERABILITIES</span>
+      </div>
+      <h1>The Cyber Dispatch</h1>
+      <p class="masthead-tagline">"All the Breaches, Zero-Days, and Market Moves Fit to Print"</p>
+    </header>
+
+    <!-- TICKER & TOOLBAR -->
+    <div class="control-bar">
+      <div class="ticker-text">
+        <span class="ticker-label">BRIEFING</span>
+        <span id="editor-note">Initializing daily intelligence feed...</span>
+      </div>
+      <div class="toolbar-actions">
+        <button class="paper-btn" id="toggle-all-btn" onclick="toggleAllSections()">+ Expand All Sections</button>
+        <button class="paper-btn primary" onclick="openClippings()">Saved Clippings (<span id="clip-count">0</span>)</button>
+      </div>
+    </div>
+
+    <!-- TOP GRID: LEAD/M&A + BREACHES -->
+    <div class="grid-top">
+      <!-- SECTION 1: LEAD & M&A -->
+      <section class="col-divider-right">
+        <div class="section-header">
+          <span class="section-title">I. Lead Story, M&amp;A &amp; Market Moves</span>
+          <button class="paper-btn" data-toggle="sec-ma" onclick="toggleSection('sec-ma')">+ Expand Context</button>
+        </div>
+        <div id="container-ma"></div>
+        <div class="section-drawer" id="sec-ma">
+          <div class="drawer-heading">Analyst Context &amp; Strategic Impact</div>
+          <div id="drawer-ma"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: BREACHES & INTRUSIONS -->
+      <section>
+        <div class="section-header">
+          <span class="section-title">II. Breaches, Ransomware &amp; Intrusions</span>
+          <button class="paper-btn" data-toggle="sec-breaches" onclick="toggleSection('sec-breaches')">+ Expand Context</button>
+        </div>
+        <div id="container-breaches"></div>
+        <div class="section-drawer" id="sec-breaches">
+          <div class="drawer-heading">Incident Forensics &amp; TTP Briefing</div>
+          <div id="drawer-breaches"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOTTOM GRID: VULNERABILITIES + DEFENSE & POLICY -->
+    <div class="grid-bottom">
+      <!-- SECTION 3: VULNERABILITIES & CVES -->
+      <section class="col-divider-right">
+        <div class="section-header">
+          <span class="section-title">III. Zero-Days, CVEs &amp; Patch Advisories</span>
+          <button class="paper-btn" data-toggle="sec-vulns" onclick="toggleSection('sec-vulns')">+ Expand CVE Table</button>
+        </div>
+        <div id="container-vulns"></div>
+        <div class="section-drawer" id="sec-vulns">
+          <div class="drawer-heading">Active Vulnerability &amp; KEV Matrix</div>
+          <div id="drawer-vulns"></div>
+          <table class="cve-table">
+            <thead>
+              <tr>
+                <th>CVE ID</th>
+                <th>Product</th>
+                <th>CVSS</th>
+                <th>Remediation</th>
+              </tr>
+            </thead>
+            <tbody id="cve-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: DEFENSE, PRODUCT UPDATES & POLICY -->
+      <section>
+        <div class="section-header">
+          <span class="section-title">IV. Company Updates, Defense &amp; Policy</span>
+          <button class="paper-btn" data-toggle="sec-policy" onclick="toggleSection('sec-policy')">+ Expand Context</button>
+        </div>
+        <div id="container-policy"></div>
+        <div class="section-drawer" id="sec-policy">
+          <div class="drawer-heading">Enterprise Resilience &amp; Regulatory Notes</div>
+          <div id="drawer-policy"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- DOSSIER MODAL -->
+  <div class="modal-backdrop" id="dossier-modal" onclick="closeModalOnBackdrop(event, 'dossier-modal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="story-meta" id="modal-meta"></div>
+          <h2 id="modal-title" style="font-family:'Playfair Display',serif; font-size:1.5rem;"></h2>
+        </div>
+        <button class="paper-btn" onclick="closeModal('dossier-modal')">Close [X]</button>
+      </div>
+      <p class="subhead" id="modal-subhead"></p>
+      <p id="modal-summary" style="margin-bottom:14px;"></p>
+      <div style="background:var(--paper-alt); padding:14px; border-left:3px solid var(--accent-red); margin-bottom:16px;">
+        <div class="drawer-heading">Deep Dive &amp; Technical Context</div>
+        <p id="modal-deep-dive" style="font-size:0.93rem;"></p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <a id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer" class="paper-btn">Read Original Reporting &rarr;</a>
+        <button class="paper-btn primary" id="modal-clip-btn">+ Clip to Briefing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIPPINGS MODAL -->
+  <div class="modal-backdrop" id="clippings-modal" onclick="closeModalOnBackdrop(event, 'clippings-modal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="font-family:'Playfair Display',serif;">Saved Executive Clippings</h2>
+        <button class="paper-btn" onclick="closeModal('clippings-modal')">Close [X]</button>
+      </div>
+      <div id="clippings-list" style="margin-bottom:16px;"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="paper-btn" onclick="clearClippings()">Clear All</button>
+        <button class="paper-btn primary" onclick="copyClippingsMarkdown()">Copy Briefing as Markdown</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fallback sample data when template.html is opened before digest.py runs
+    const FALLBACK_DATA = {
+      edition_date: "Monday, November 23, 2026",
+      editor_note: "Run digest.py to populate live Google Search grounded security news into this broadsheet.",
+      lead_and_ma: [
+        {
+          headline: "Template Ready: Connect Gemini API to Populate Live Daily Security Coverage",
+          subhead: "Your GitHub Actions workflow or local script injects real-time search-grounded news directly into this layout.",
+          source_name: "The Cyber Dispatch",
+          source_url: "https://github.com",
+          summary: "This broadsheet automatically renders structured JSON generated by digest.py. Once your GEMINI_API_KEY secret is configured, each edition updates with the latest breaches, M&A deals, and CVEs.",
+          deep_dive: "The Python pipeline combines Gemini 2.5 Flash with Google Search grounding and Pydantic schema validation so every story renders cleanly without requiring an external database or backend server.",
+          severity: "INDUSTRY",
+          tags: ["Automation", "Setup"]
+        }
+      ],
+      breaches_and_attacks: [],
+      vulnerabilities: [],
+      cve_table: [
+        {
+          cve_id: "CVE-2026-0001",
+          vendor_product: "Sample Enterprise Gateway",
+          cvss_score: "9.8",
+          exploited_in_wild: true,
+          remediation: "Run digest.py to fetch live CISA KEV & CVE data"
+        }
+      ],
+      defense_and_policy: []
+    };
+
+    const DATA = window.CYBER_DISPATCH_DATA || FALLBACK_DATA;
+    let clippings = JSON.parse(localStorage.getItem('cyber_dispatch_clips') || '[]');
+    let allExpanded = false;
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderStoryCard(story, isLead = false) {
+      const tagsHtml = (story.tags || []).map(t => `<span>#${escapeHtml(t)}</span>`).join(' ');
+      const storyJson = encodeURIComponent(JSON.stringify(story));
+      if (isLead) {
+        return `
+          <article class="lead-article">
+            <div class="story-meta">
+              <span class="badge badge-${escapeHtml(story.severity)}">${escapeHtml(story.severity)}</span>
+              <span>${escapeHtml(story.source_name)}</span>
+              ${tagsHtml}
+            </div>
+            <h2>${escapeHtml(story.headline)}</h2>
+            <p class="subhead">${escapeHtml(story.subhead)}</p>
+            <p class="story-summary">${escapeHtml(story.summary)}</p>
+            <div class="story-actions">
+              <button class="story-link" onclick="openDossier('${storyJson}')">Read Analyst Dossier &rarr;</button>
+              <a class="story-link" href="${escapeHtml(story.source_url)}" target="_blank" rel="noopener noreferrer">Source &nearr;</a>
+              <button class="story-link" onclick="addClip('${storyJson}')">+ Clip</button>
+            </div>
+          </article>
+        `;
+      }
+      return `
+        <article class="story-card">
+          <div class="story-meta">
+            <span class="badge badge-${escapeHtml(story.severity)}">${escapeHtml(story.severity)}</span>
+            <span>${escapeHtml(story.source_name)}</span>
+            ${tagsHtml}
+          </div>
+          <h3>${escapeHtml(story.headline)}</h3>
+          <p class="story-summary">${escapeHtml(story.summary)}</p>
+          <div class="story-actions">
+            <button class="story-link" onclick="openDossier('${storyJson}')">Expand Dossier &rarr;</button>
+            <a class="story-link" href="${escapeHtml(story.source_url)}" target="_blank" rel="noopener noreferrer">Source &nearr;</a>
+            <button class="story-link" onclick="addClip('${storyJson}')">+ Clip</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSection(stories, containerId, drawerId, hasLead = false) {
+      const container = document.getElementById(containerId);
+      const drawer = document.getElementById(drawerId);
+      if (!stories || stories.length === 0) {
+        container.innerHTML = '<p style="color:var(--ink-muted); font-style:italic;">No stories in this section yet.</p>';
+        return;
+      }
+      container.innerHTML = stories
+        .map((s, idx) => renderStoryCard(s, hasLead && idx === 0))
+        .join('');
+
+      drawer.innerHTML = stories
+        .map(s => `
+          <div class="deep-dive-item">
+            <strong>${escapeHtml(s.headline)}:</strong> ${escapeHtml(s.deep_dive)}
+          </div>
+        `)
+        .join('');
+    }
+
+    function renderCveTable(cves) {
+      const tbody = document.getElementById('cve-table-body');
+      tbody.innerHTML = (cves || []).map(c => `
+        <tr>
+          <td>
+            <strong>${escapeHtml(c.cve_id)}</strong><br/>
+            ${c.exploited_in_wild ? '<span class="kev-pill">CISA KEV / ACTIVE</span>' : ''}
+          </td>
+          <td>${escapeHtml(c.vendor_product)}</td>
+          <td>${escapeHtml(c.cvss_score)}</td>
+          <td>${escapeHtml(c.remediation)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleSection(id) {
+      const drawer = document.getElementById(id);
+      const btn = document.querySelector(`[data-toggle="${id}"]`);
+      const isOpen = drawer.classList.toggle('open');
+      if (btn) {
+        btn.textContent = isOpen ? '- Collapse' : '+ Expand Context';
+      }
+    }
+
+    function toggleAllSections() {
+      allExpanded = !allExpanded;
+      document.querySelectorAll('.section-drawer').forEach(d => {
+        d.classList.toggle('open', allExpanded);
+      });
+      document.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.textContent = allExpanded ? '- Collapse' : '+ Expand Context';
+      });
+      document.getElementById('toggle-all-btn').textContent = allExpanded
+        ? '- Collapse All Sections'
+        : '+ Expand All Sections';
+    }
+
+    function openDossier(encodedStory) {
+      const s = JSON.parse(decodeURIComponent(encodedStory));
+      document.getElementById('modal-meta').innerHTML =
+        `<span class="badge badge-${escapeHtml(s.severity)}">${escapeHtml(s.severity)}</span> <span>${escapeHtml(s.source_name)}</span>`;
+      document.getElementById('modal-title').textContent = s.headline;
+      document.getElementById('modal-subhead').textContent = s.subhead;
+      document.getElementById('modal-summary').textContent = s.summary;
+      document.getElementById('modal-deep-dive').textContent = s.deep_dive;
+      document.getElementById('modal-source-link').href = s.source_url || '#';
+      document.getElementById('modal-clip-btn').onclick = () => addClip(encodedStory);
+      document.getElementById('dossier-modal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function updateClipCount() {
+      document.getElementById('clip-count').textContent = clippings.length;
+    }
+
+    function addClip(encodedStory) {
+      const s = JSON.parse(decodeURIComponent(encodedStory));
+      if (!clippings.some(c => c.headline === s.headline)) {
+        clippings.push(s);
+        localStorage.setItem('cyber_dispatch_clips', JSON.stringify(clippings));
+        updateClipCount();
+      }
+    }
+
+    function removeClip(idx) {
+      clippings.splice(idx, 1);
+      localStorage.setItem('cyber_dispatch_clips', JSON.stringify(clippings));
+      updateClipCount();
+      openClippings();
+    }
+
+    function clearClippings() {
+      clippings = [];
+      localStorage.setItem('cyber_dispatch_clips', '[]');
+      updateClipCount();
+      openClippings();
+    }
+
+    function openClippings() {
+      const list = document.getElementById('clippings-list');
+      if (clippings.length === 0) {
+        list.innerHTML = '<p style="color:var(--ink-muted); font-style:italic;">No articles clipped yet. Click "+ Clip" on any story to build an executive briefing.</p>';
+      } else {
+        list.innerHTML = clippings.map((c, idx) => `
+          <div class="clip-item">
+            <div>
+              <strong>${escapeHtml(c.headline)}</strong>
+              <div style="font-size:0.82rem; color:var(--ink-muted);">${escapeHtml(c.source_name)} &bull; ${escapeHtml(c.severity)}</div>
+            </div>
+            <button class="paper-btn" onclick="removeClip(${idx})">Remove</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('clippings-modal').classList.add('open');
+    }
+
+    function copyClippingsMarkdown() {
+      if (clippings.length === 0) return;
+      const md = `# The Cyber Dispatch — Briefing (${DATA.edition_date})
+
+` +
+        clippings.map(c => `### ${c.headline}
+- **Source:** [${c.source_name}](${c.source_url}) (${c.severity})
+- **Summary:** ${c.summary}
+- **Context:** ${c.deep_dive}
+`).join('
+');
+      navigator.clipboard.writeText(md);
+      alert('Briefing copied to clipboard in Markdown format.');
+    }
+
+    // Initialize Page
+    document.getElementById('edition-date').textContent = DATA.edition_date;
+    document.getElementById('editor-note').textContent = DATA.editor_note;
+    renderSection(DATA.lead_and_ma, 'container-ma', 'drawer-ma', true);
+    renderSection(DATA.breaches_and_attacks, 'container-breaches', 'drawer-breaches', false);
+    renderSection(DATA.vulnerabilities, 'container-vulns', 'drawer-vulns', false);
+    renderSection(DATA.defense_and_policy, 'container-policy', 'drawer-policy', false);
+    renderCveTable(DATA.cve_table);
+    updateClipCount();
+  </script>
+</body>
+</html>
